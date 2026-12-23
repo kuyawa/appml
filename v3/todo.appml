@@ -1,0 +1,31 @@
+@theme org.appview.default v0.3
+@modes light dark hc
+
+color surface.canvas   #F7F8FA  #0F1318  #000000
+color surface.elevated #FFFFFF  #171C24  #0A0A0A
+color text.primary     #111827  #F3F4F6  #FFFFFF
+color text.muted       #4B5563  #9CA3AF  #E5E7EB
+color accent           #0F766E  #2DD4BF  #5EEAD4
+color border.hairline  #E5E7EB  #262E3A  #FFFFFF
+
+space xs=4 sm=8 md=12 lg=16 xl=24
+radius sm=6 md=10 pill=999
+type body 14/20 w400
+
+@ui v0.3
+@env density=comfortable accent=$accent
+
+win "Simple ToDo" min=380x480 {
+  col gap=$md pad=$lg bg=$surface.canvas role=main {
+    row gap=$sm align=center {
+      input #draft role=textbox label="New task" val=@state.draft on-input=set-draft on-submit=add-task
+      btn label="Add task" text="Add" tone=accent on-click=add-task
+    }
+    list role=list items=@state.tasks key=id as=t {
+      row pad=$lg bg=$surface.elevated border=$border.hairline r=$md gap=$sm role=listitem {
+        chk checked=@t.done label="Toggle {t.title}" on-change=toggle-task(@t.id)
+        txt type=$body color=@t.done?$text.muted:$text.primary strike=@t.done { @t.title }
+      }
+    }
+  }
+}
